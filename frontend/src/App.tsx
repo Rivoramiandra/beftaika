@@ -1,24 +1,35 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 
-function Home() {
-  return <h1>Accueil Portfolio</h1>;
-}
+import Home from "./pages/publique/Home";
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
+import Profile from "./pages/profile/Profile";
 
-function Login() {
-  return <h1>Login Admin</h1>;
-}
-
-function Dashboard() {
-  return <h1>Dashboard Admin</h1>;
-}
+// import Dashboard from "./pages/admin/Dashboard";
 
 function App() {
   return (
     <BrowserRouter>
+
+      {/* 🔥 TOAST GLOBAL */}
+      <Toaster position="top-right" />
+
       <Routes>
+
+        {/* 🌍 PUBLIC */}
         <Route path="/" element={<Home />} />
-        <Route path="/admin/login" element={<Login />} />
-        <Route path="/admin/dashboard" element={<Dashboard />} />
+
+        {/* 🔐 AUTH */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* 👤 USER */}
+        <Route path="/profile" element={<Profile />} />
+
+        {/* 🛡️ ADMIN (future) */}
+        {/* <Route path="/admin/dashboard" element={<Dashboard />} /> */}
+
       </Routes>
     </BrowserRouter>
   );

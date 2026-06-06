@@ -1,14 +1,38 @@
-const express = require('express');
+const express = require("express");
+const dotenv = require("dotenv");
+const cors = require("cors");
+
+const userRoutes = require("./routes/userRoutes");
+
+dotenv.config();
+
 const app = express();
-const port = 3000;
 
+/**
+ * 🔥 CORS CONFIG
+ * Frontend React (Vite)
+ */
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    credentials: true,
+  })
+);
+
+// middleware JSON
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 
-app.get('/', (req, res) => {
-  res.send('Hello World !');
+// 🔐 routes API
+app.use("/api/users", userRoutes);
+
+// test route (utile pour debug)
+app.get("/", (req, res) => {
+  res.send("API running 🚀");
 });
 
-app.listen(port, () => {
-  console.log(`Serveur démarré sur http://localhost:${port}`);
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
